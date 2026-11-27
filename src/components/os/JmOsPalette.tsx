@@ -127,6 +127,17 @@ export function JmOsPalette({
 
     const utilityActions: PaletteAction[] = [
       {
+        id: 'act-resume',
+        group: 'Actions',
+        title: 'Download / Open Resume (PDF)',
+        subtitle: 'JM-AQUINO-Resume.pdf',
+        badge: 'Resume',
+        run: () => {
+          window.open(PROFILE.resumePath, '_blank', 'noopener,noreferrer');
+          onClose();
+        }
+      },
+      {
         id: 'act-copy-email',
         group: 'Actions',
         title: 'Copy primary email address',
@@ -145,6 +156,17 @@ export function JmOsPalette({
         badge: motionReduced ? 'Paused' : 'Active',
         run: () => {
           onToggleMotion();
+        }
+      },
+      {
+        id: 'act-linkedin',
+        group: 'Actions',
+        title: 'Open LinkedIn profile',
+        subtitle: 'https://www.linkedin.com/in/jhnmykl/',
+        badge: 'External',
+        run: () => {
+          window.open('https://www.linkedin.com/in/jhnmykl/', '_blank', 'noopener,noreferrer');
+          onClose();
         }
       },
       {

@@ -42,8 +42,8 @@ export function ProjectsSection({ highlightedProjectId }: ProjectsSectionProps) 
       </div>
 
       {FLAGSHIP_PROJECTS.map((project, idx) => {
-        const isDark = project.id === 'solarscope';
-        const isRecessed = project.id === 'baonplan';
+        const isDark = idx === 1;
+        const isRecessed = idx === 2;
         const isExpanded = expandedIds[project.id] ?? false;
         const isHighlighted = highlightedProjectId === project.id;
         const isReversed = idx === 1;
@@ -172,6 +172,25 @@ export function ProjectsSection({ highlightedProjectId }: ProjectsSectionProps) 
                         {project.contribution}
                       </p>
                     </div>
+
+                    {project.demoAccess && (
+                      <div
+                        className={`rounded border px-3.5 py-2.5 text-xs leading-relaxed ${
+                          isDark
+                            ? 'border-[#2E302B] bg-[#1C1D1A] text-[#F5F2EB]'
+                            : 'border-[#D4CEC0] bg-[#F5F2EB] text-[#171815]'
+                        }`}
+                      >
+                        <span
+                          className={`font-mono text-[10px] uppercase tracking-wider ${
+                            isDark ? 'text-[#4ADE80]' : 'text-[#15803D]'
+                          }`}
+                        >
+                          Demo Access ·{' '}
+                        </span>
+                        <span>{project.demoAccess}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div

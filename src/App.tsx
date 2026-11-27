@@ -85,6 +85,10 @@ export function App() {
 
       <main id="main-content">
         <HeroSection motionReduced={motionReduced} onNavigateSection={scrollToId} />
+        <ProjectsSection highlightedProjectId={highlightedProjectId} />
+        <ArchiveSection highlightedProjectId={highlightedProjectId} />
+        <SkillsSection />
+        <CredentialsSection />
         <ProfileSection />
         <JourneySection />
         <UniverseSection
@@ -92,10 +96,6 @@ export function App() {
           onSelectZone={setSelectedZoneId}
           onSelectProject={handleSelectProject}
         />
-        <ProjectsSection highlightedProjectId={highlightedProjectId} />
-        <ArchiveSection highlightedProjectId={highlightedProjectId} />
-        <CredentialsSection />
-        <SkillsSection />
         <ContactSection />
       </main>
 

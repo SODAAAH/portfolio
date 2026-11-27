@@ -15,20 +15,29 @@ export function Footer() {
 
         <nav aria-label="Footer links" className="flex flex-wrap items-center gap-5 text-xs">
           <a
+            href={PROFILE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            download="JM-AQUINO-Resume.pdf"
+            className="transition-colors duration-150 hover:text-[#F5F2EB]"
+          >
+            Resume (PDF)
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jhnmykl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-150 hover:text-[#F5F2EB]"
+          >
+            LinkedIn
+          </a>
+          <a
             href="https://github.com/SODAAAH"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-150 hover:text-[#F5F2EB]"
           >
             GitHub
-          </a>
-          <a
-            href="https://www.facebook.com/jhnmykl/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors duration-150 hover:text-[#F5F2EB]"
-          >
-            Facebook
           </a>
           <a
             href={`mailto:${PROFILE.primaryEmail}`}

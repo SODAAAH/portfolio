@@ -1,5 +1,5 @@
 import { Menu, Pause, Play, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NAV_SECTIONS } from '../../data/os';
 import { PROFILE } from '../../data/profile';
 import { PlatformShortcut } from '../../hooks/usePlatformShortcut';
@@ -13,7 +13,7 @@ interface NavbarProps {
   onNavigate: (sectionId: string) => void;
 }
 
-const PRIMARY_NAV_IDS = ['profile', 'journey', 'exploration', 'projects', 'credentials', 'contact'];
+const PRIMARY_NAV_IDS = ['projects', 'archive', 'skills', 'credentials', 'profile', 'contact'];
 
 export function Navbar({
   activeSection,
@@ -27,13 +27,27 @@ export function Navbar({
 
   const primaryLinks = NAV_SECTIONS.filter((item) => PRIMARY_NAV_IDS.includes(item.id));
 
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
   const handleLinkClick = (sectionId: string) => {
     setMobileOpen(false);
     onNavigate(sectionId);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D4CEC0] bg-[#F5F2EB]/95">
+    <header className="sticky top-0 z-40 border-b border-[#D4CEC0] bg-[#F5F2EB]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-baseline gap-3">
           <a

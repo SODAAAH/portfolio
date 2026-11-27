@@ -11,11 +11,11 @@ export function PortraitFrame() {
           <img
             src={PROFILE.profileImagePath}
             alt="JM Aquino portrait"
-            width={352}
-            height={440}
+            width={1529}
+            height={2048}
             fetchPriority="high"
             onError={() => setImageUnavailable(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-top"
           />
         ) : (
           <div className="flex h-full w-full flex-col justify-between p-3.5">

@@ -45,33 +45,39 @@ export const PROFILE = {
   displayName: 'JM AQUINO',
   initials: 'JMA',
   handle: 'SODAAAH',
-  archiveTitle: 'The Curiosity Archive',
-  tagline: 'Curiosity has no boundaries.',
-  closingThesis: 'It started with curiosity. It continues with everything I have yet to discover.',
-  roleLine: 'IT Student · Network Administration · Technology Enthusiast',
-  heroHeadline: 'IT STARTED WITH AN APK ERROR.',
+  archiveTitle: 'Web Development & IT Support Portfolio',
+  tagline: 'It started with curiosity.',
+  closingThesis: 'It started with curiosity. It continues with building practical applications and solving real technical problems.',
+  roleLine: 'Graduating BSIT Student · Web Development · IT Support',
+  heroHeadline: 'I build useful applications and solve technical problems.',
   heroIntro:
-    "I'm JM Aquino, an IT student specializing in Network Administration, exploring the many ways technology can be understood, improved, and built.",
+    "I'm JM Aquino, a graduating Information Technology student at Tarlac State University, focused on web development and IT support. I enjoy building practical applications, working with databases and APIs, and troubleshooting technical problems.",
+  focusPillars: [
+    'Web Development',
+    'IT Support',
+    'Network Administration Background'
+  ],
+  resumePath: '/JM-AQUINO-Resume.pdf',
   location: 'Tarlac City, Philippines',
   university: 'Tarlac State University',
-  degree: 'BS Information Technology — Major in Network Administration',
+  degree: 'BS Information Technology — Major in Networking Administration',
   profileImagePath: '/images/profile.jpg',
   storyParagraphs: [
-    "I've always been curious about how things work.",
-    'It started with something as simple as trying to install a Minecraft Pocket Edition APK on a phone that refused to cooperate. Parsing errors, failed installs, and countless searches never really discouraged me. I just wanted to make it work.',
-    'That same curiosity followed me through phones, recording videos, gaming, server configuration, and eventually software development.',
-    "Today, I'm an IT student specializing in Network Administration, but I've never treated my major as a boundary. I enjoy exploring unfamiliar technologies, experimenting with systems, building applications, and understanding what happens behind the scenes.",
-    'One of my biggest milestones was developing an entire capstone system, starting with very little knowledge and learning what I needed along the way.',
-    "I don't claim to know everything. I simply enjoy discovering what I don't know yet. And I'm always willing to start learning again."
+    'It started with curiosity about how things work.',
+    'One of my earliest memories was trying to install a Minecraft Pocket Edition APK on a phone that refused to cooperate. Parsing errors, failed installs, and countless searches never discouraged me—I just wanted to understand the cause and make it work.',
+    'That same troubleshooting mindset followed me through configuring Windows Server labs in Senior High School, working with relational databases, and eventually building full-stack web and mobile applications.',
+    "Today, I'm a fourth-year BSIT student majoring in Networking Administration at Tarlac State University, channeling my systems and troubleshooting background primarily into Web Development and IT Support.",
+    'One of my biggest milestones was developing an entire multi-tenant capstone system from scratch—learning PHP 8, PDO database design, automated migrations, and third-party API integrations along the way.',
+    'I focus on shipping software that works reliably, debugging issues methodically from root cause up, and learning whatever tools a team needs next.'
   ],
   personalTraits: [
-    'Introverted, quiet, and observant—prefers letting finished work speak',
-    'Commits fully once focused on a problem or build',
-    'Uses AI as an investigative study companion, testing and questioning every result'
+    'Detail-oriented and methodical—documents work clearly and focuses on tested, reliable deliverables',
+    'Commits fully once focused on diagnosing a technical issue or finishing a build',
+    'Verifies database integrity, edge cases, and responsive behavior rather than relying on assumptions'
   ],
-  offScreenInterests: ['Anime', 'K-Dramas', 'Manhwa', 'Webtoons', 'League of Legends', 'Mobile Legends'],
+  offScreenInterests: ['Web Development', 'IT Support', 'Databases & APIs', 'Android & Systems'],
   contactMessage:
-    'Open to OJT opportunities, IT & network administration internships, future IT opportunities, and meaningful technical collaboration.',
+    "I'm open to Web Development and IT Support opportunities, including OJT, internships, and entry-level positions. I'm eager to contribute my technical skills, continue learning, and work on practical solutions with a team.",
   primaryEmail: 'jahnmichaelaquino@gmail.com'
 };
 
@@ -84,17 +90,17 @@ export const SOCIAL_LINKS: SocialLink[] = [
     external: false
   },
   {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/jhnmykl',
+    href: 'https://www.linkedin.com/in/jhnmykl/',
+    external: true
+  },
+  {
     id: 'github',
     label: 'GitHub',
     value: 'github.com/SODAAAH',
     href: 'https://github.com/SODAAAH',
-    external: true
-  },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    value: 'facebook.com/jhnmykl',
-    href: 'https://www.facebook.com/jhnmykl/',
     external: true
   }
 ];

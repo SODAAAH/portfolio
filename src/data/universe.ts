@@ -12,28 +12,28 @@ export interface ExplorationZone {
 
 export const EXPLORATION_ZONES: ExplorationZone[] = [
   {
-    id: 'networking',
-    name: 'Networking & Infrastructure',
-    shortName: 'Networking',
+    id: 'software-dev',
+    name: 'Web & Software Development',
+    shortName: 'Web & Software',
     indexCode: '01',
     summary:
-      'My academic core at Tarlac State University—understanding how packets route, how subnets segment, and why networks behave the way they do.',
-    usedInBuilds: ['IP Addressing & Subnetting', 'Basic Routing & Switching', 'API & Webhook Integration'],
-    exploredHandsOn: ['Local Network Diagnostics', 'Client-Server Topology Planning', 'DNS & Live Deployment Routing'],
-    currentlyLearning: ['Enterprise Switch Configuration', 'VLAN Segmentation Patterns', 'Network Traffic Capture Analysis'],
-    relatedProjectIds: ['mababanaba-waters', 'solarscope']
-  },
-  {
-    id: 'software-dev',
-    name: 'Software Development',
-    shortName: 'Software Dev',
-    indexCode: '02',
-    summary:
-      'Building complete web and data applications by connecting clean interfaces, typed APIs, relational schemas, and automated tests.',
+      'Primary career focus: building complete web and data applications by connecting clean interfaces, typed APIs, relational schemas, and automated tests.',
     usedInBuilds: ['TypeScript & React 19', 'Python & FastAPI', 'PHP 8 & PDO', 'Tailwind CSS', 'Pandas & NumPy'],
     exploredHandsOn: ['Next.js App Router & Server Actions', 'Apache ECharts & ReportLab PDFs', 'Playwright & pytest'],
     currentlyLearning: ['Backend Architecture Patterns', 'Database Query Optimization', 'End-to-End Reliability'],
-    relatedProjectIds: ['mababanaba-waters', 'solarscope', 'topup', 'msg4u']
+    relatedProjectIds: ['solarscope', 'mababanaba-waters', 'topup', 'msg4u']
+  },
+  {
+    id: 'operating-systems',
+    name: 'IT Support & Operating Systems',
+    shortName: 'IT Support & OS',
+    indexCode: '02',
+    summary:
+      'Secondary career focus: diagnosing software, OS, permission, and service issues methodically across desktop and mobile environments.',
+    usedInBuilds: ['Windows Services & PowerShell', 'Technical Troubleshooting', 'PWA Service Workers'],
+    exploredHandsOn: ['Windows Server Environments', 'System Diagnostics & Logs', 'Linux CLI Basics'],
+    currentlyLearning: ['Active Directory & User Support Workflows', 'Ticketing & Escalation Standards', 'Linux System Administration'],
+    relatedProjectIds: ['baonplan', 'offline-reviewer']
   },
   {
     id: 'mobile-tech',
@@ -41,34 +41,34 @@ export const EXPLORATION_ZONES: ExplorationZone[] = [
     shortName: 'Mobile Tech',
     indexCode: '03',
     summary:
-      'Where my curiosity first began—moving from troubleshooting Android APKs as a kid to writing native Kotlin and Jetpack Compose apps.',
+      'Building offline-first native Android apps in Kotlin and Jetpack Compose with local persistence and device-aware constraints.',
     usedInBuilds: ['Kotlin & Jetpack Compose', 'Material 3', 'Room SQLite & DataStore', 'Google ML Kit OCR'],
-    exploredHandsOn: ['Android Customization', 'Custom ROMs & Kernels', 'Biometric Auth & EXIF Scrubbing'],
+    exploredHandsOn: ['Android Storage Access Framework', 'Biometric Auth & EXIF Scrubbing', 'Device Troubleshooting'],
     currentlyLearning: ['Android NDK / JNI Basics', 'Background WorkManager Scheduling', 'Play-Ready Build Hardening'],
     relatedProjectIds: ['baonplan', 'offline-reviewer']
   },
   {
-    id: 'operating-systems',
-    name: 'Operating Systems',
-    shortName: 'Operating Sys',
+    id: 'sysadmin',
+    name: 'Deployment & Systems Reliability',
+    shortName: 'Deployment & Ops',
     indexCode: '04',
     summary:
-      'Understanding how desktop and mobile operating systems manage permissions, services, storage, and process lifecycles.',
-    usedInBuilds: ['Windows Services & PowerShell', 'Android Storage Access Framework', 'PWA Service Workers'],
-    exploredHandsOn: ['Windows Server Environments', 'Android Boot & Kernel Concepts', 'Linux CLI Basics'],
-    currentlyLearning: ['Linux System Administration', 'Process & Memory Diagnostics', 'Containerized Workflows'],
-    relatedProjectIds: ['baonplan', 'offline-reviewer']
+      'Keeping web applications dependable through automated database migrations, scheduled jobs, repeatable deployments, and CI checks.',
+    usedInBuilds: ['Automated DB Migrations', 'Cron-Based Processing', 'GitHub Actions CI', 'Vercel Deployment'],
+    exploredHandsOn: ['Microsoft Windows Server (SHS TVL-ICT)', 'TESDA Hands-On Technical Tasks', 'VAPID Key & Env Hygiene'],
+    currentlyLearning: ['Automated Monitoring & Alerting', 'Reverse Proxy & Service Hardening', 'Backup Verification Drills'],
+    relatedProjectIds: ['mababanaba-waters', 'solarscope']
   },
   {
     id: 'cybersecurity',
-    name: 'Cybersecurity',
-    shortName: 'Cybersecurity',
+    name: 'Application & Data Security',
+    shortName: 'Security',
     indexCode: '05',
     summary:
-      'Approaching software and networks defensively—reducing exposed data, validating inputs, and studying analyst fundamentals.',
+      'Approaching software defensively—validating inputs, isolating tenant access, stripping sensitive metadata, and applying analyst fundamentals.',
     usedInBuilds: ['PHP Security & Regression Tests', 'EXIF Metadata Stripping', 'SHA-256 Deduplication', 'SMS OTP Flows'],
     exploredHandsOn: ['Cisco Junior Cybersecurity Analyst Path', 'Zero-Internet Android Manifests', 'Role-Based Access Control'],
-    currentlyLearning: ['Threat Detection & Log Triage', 'Web Application Hardening', 'Secure Network Auditing'],
+    currentlyLearning: ['Web Application Hardening', 'Log Triage & Incident Basics', 'Secure Session Management'],
     relatedProjectIds: ['mababanaba-waters', 'baonplan', 'offline-reviewer']
   },
   {
@@ -77,34 +77,34 @@ export const EXPLORATION_ZONES: ExplorationZone[] = [
     shortName: 'Hardware',
     indexCode: '06',
     summary:
-      'Respecting physical constraints—from budget Android RAM limits and frame pacing to solar inverter telemetry and standby losses.',
+      'Respecting physical constraints—from budget Android RAM limits to solar inverter telemetry and standby losses.',
     usedInBuilds: ['Streaming Document Parsers', 'SQLite WAL Mode', 'Energy-Balance & Standby Loss Math'],
     exploredHandsOn: ['PC & Mobile Performance Tuning', 'RAM Pre-Flight Threshold Checks', 'Client Bundle Weight Audits'],
     currentlyLearning: ['Embedded & IoT Telemetry', 'Battery & Thermal Profiling', 'Web Vitals Instrumentation'],
     relatedProjectIds: ['solarscope', 'offline-reviewer']
   },
   {
-    id: 'ai',
-    name: 'Artificial Intelligence',
-    shortName: 'AI & Companions',
+    id: 'networking',
+    name: 'Networking Foundation (Academic)',
+    shortName: 'Networking',
     indexCode: '07',
     summary:
-      'Treating AI both as a technology to integrate thoughtfully and as a study partner whose suggestions must always be tested and understood.',
-    usedInBuilds: ['Google ML Kit On-Device OCR', 'AI-Assisted Study & Refactoring Workflows'],
-    exploredHandsOn: ['Optional On-Device GGUF via llama.cpp', 'AI Safety & Governance Seminars'],
-    currentlyLearning: ['Local Quantized Model Constraints', 'Evaluating AI-Generated Code Rigorously', 'Deterministic Fallbacks'],
-    relatedProjectIds: ['baonplan', 'offline-reviewer']
+      'Academic foundation from my BSIT Networking Administration major—understanding IP addressing, routing, DNS, and client-server communication to support web apps and troubleshooting.',
+    usedInBuilds: ['IP Addressing & Subnetting', 'Basic Routing and Switching', 'API & Webhook Integration'],
+    exploredHandsOn: ['Local Network Diagnostics', 'Client-Server Topology Planning', 'DNS & Live Deployment Routing'],
+    currentlyLearning: ['Network Diagnostics for Web Services', 'HTTP/TLS Troubleshooting'],
+    relatedProjectIds: ['mababanaba-waters', 'solarscope']
   },
   {
-    id: 'sysadmin',
-    name: 'Systems Administration',
-    shortName: 'SysAdmin',
+    id: 'ai',
+    name: 'On-Device Inference & OCR',
+    shortName: 'On-Device ML',
     indexCode: '08',
     summary:
-      'Keeping services running reliably through automated migrations, scheduled jobs, repeatable deployments, and clean documentation.',
-    usedInBuilds: ['Automated DB Migrations', 'Cron-Based Processing', 'GitHub Actions CI', 'Vercel Deployment'],
-    exploredHandsOn: ['Microsoft Windows Server (SHS TVL-ICT)', 'TESDA Hands-On Technical Tasks', 'VAPID Key & Env Hygiene'],
-    currentlyLearning: ['Automated Monitoring & Alerting', 'Reverse Proxy & Service Hardening', 'Backup Verification Drills'],
-    relatedProjectIds: ['mababanaba-waters', 'solarscope']
+      'Integrating offline document scanning and local inference inside mobile apps with deterministic fallbacks.',
+    usedInBuilds: ['Google ML Kit On-Device OCR', 'Deterministic Rule-Based Question Generation'],
+    exploredHandsOn: ['Optional On-Device GGUF via llama.cpp', 'AI Safety & Governance Seminars'],
+    currentlyLearning: ['Local Quantized Model Constraints', 'Resource-Safe Fallbacks'],
+    relatedProjectIds: ['baonplan', 'offline-reviewer']
   }
 ];

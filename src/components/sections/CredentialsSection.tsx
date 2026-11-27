@@ -1,4 +1,5 @@
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE, SEMINARS } from '../../data/profile';
+import { FileText } from 'lucide-react';
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, SEMINARS } from '../../data/profile';
 
 export function CredentialsSection() {
   return (
@@ -8,14 +9,27 @@ export function CredentialsSection() {
       className="border-b border-[#D4CEC0] bg-[#FAF8F3] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="border-b border-[#D4CEC0] pb-6">
-          <p className="font-mono text-xs text-[#9E4712]">Academic &amp; Training Record</p>
-          <h2
-            id="credentials-heading"
-            className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.022em] text-[#171815] sm:text-4xl"
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D4CEC0] pb-6">
+          <div>
+            <p className="font-mono text-xs text-[#9E4712]">Academic &amp; Training Record</p>
+            <h2
+              id="credentials-heading"
+              className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.022em] text-[#171815] sm:text-4xl"
+            >
+              Education, experience &amp; training
+            </h2>
+          </div>
+
+          <a
+            href={PROFILE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            download="JM-AQUINO-Resume.pdf"
+            className="inline-flex min-h-10 items-center gap-2 rounded border border-[#171815] bg-[#F5F2EB] px-4 py-2 text-xs font-semibold text-[#171815] transition-colors duration-150 hover:border-[#D96B27] hover:text-[#9E4712]"
           >
-            Education, experience &amp; training
-          </h2>
+            <FileText className="h-3.5 w-3.5 text-[#D96B27]" aria-hidden="true" />
+            <span>Download Resume (PDF)</span>
+          </a>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">

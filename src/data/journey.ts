@@ -47,33 +47,33 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'college',
     index: '04',
     era: 'College',
-    title: 'BSIT Major in Network Administration',
+    title: 'BSIT Major in Networking Administration',
     setting: 'Tarlac State University · 2023–2027',
     summary:
-      'Entered Tarlac State University to formalize networking fundamentals—routing, switching, subnetting, and cybersecurity pathways—while serving briefly as a Student Assistant at the TSU Library.',
-    turningPoint: 'Used networking discipline as an anchor while branching into software and systems.',
+      'Entered Tarlac State University to build a foundation in networking fundamentals—routing, switching, subnetting, and cybersecurity—while serving as a Student Assistant at the TSU Library.',
+    turningPoint: 'Used networking and systems fundamentals as a foundation while focusing heavily on web development and practical troubleshooting.',
     artifacts: ['CCNA Intro to Networks', 'Cybersecurity Path', 'TSU Library SA']
   },
   {
     id: 'building',
     index: '05',
     era: 'Building',
-    title: 'From Zero Backend Experience to Full Systems',
+    title: 'Shipping Full-Stack Web & Mobile Systems',
     setting: 'Capstone & independent engineering (2026)',
     summary:
-      'Took on an entire multi-tenant capstone platform—Mababanaba Waters—learning PHP 8, PDO, MySQL migrations, SMS OTPs, and Web Push along the way. Followed with SolarScope in Python/React and BaonPlan in Kotlin/Compose.',
-    turningPoint: 'Proved that unfamiliar stacks stop feeling intimidating once you ship through them.',
+      'Built a multi-tenant capstone platform—Mababanaba Waters—with PHP 8, PDO, MySQL migrations, SMS OTPs, and Web Push, followed by SolarScope in Python/React and BaonPlan in Kotlin/Compose.',
+    turningPoint: 'Proved that unfamiliar stacks stop feeling intimidating once you break down requirements and ship through them.',
     artifacts: ['Mababanaba Waters', 'SolarScope', 'BaonPlan', 'CI & Testing']
   },
   {
     id: 'today',
     index: '06',
     era: 'Today',
-    title: 'Exploring Without Arbitrary Boundaries',
-    setting: 'Ongoing curiosity & OJT readiness',
+    title: 'Focused on Web Development & IT Support',
+    setting: 'Graduating student · OJT & entry-level readiness',
     summary:
-      'Continuing to bridge infrastructure thinking with application engineering—studying operating systems, Android internals, security, and AI-assisted workflows while questioning every assumption and learning in public.',
-    turningPoint: 'Curiosity has no boundaries, and the map is still being drawn.',
-    artifacts: ['Cross-Discipline Builds', 'Systems Mindset', 'Continuous Learning']
+      'Applying my curiosity and BSIT foundation toward building reliable web applications, working cleanly with databases and APIs, and troubleshooting software and system issues in team environments.',
+    turningPoint: 'It started with curiosity—now focused on delivering practical value on day one.',
+    artifacts: ['Web Development', 'IT Support', 'Continuous Learning']
   }
 ];

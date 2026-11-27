@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { PROFILE, SOCIAL_LINKS } from '../../data/profile';
 import { copyToClipboard } from '../../utils/clipboard';
@@ -23,12 +23,12 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div className="space-y-6">
-            <p className="font-mono text-xs text-[#EB8647]">Contact &amp; Collaboration</p>
+            <p className="font-mono text-xs text-[#EB8647]">Contact &amp; Opportunities</p>
             <h2
               id="contact-heading"
               className="font-display text-3xl font-semibold leading-[1.12] tracking-[-0.022em] text-[#F5F2EB] text-balance sm:text-5xl"
             >
-              Let’s talk systems, OJT, or something worth building.
+              Let’s connect for Web Development, IT Support, or OJT.
             </h2>
             <p className="max-w-[54ch] text-base leading-[1.65] text-[#B8B3A6]">
               {PROFILE.contactMessage}
@@ -41,6 +41,17 @@ export function ContactSection() {
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Email {PROFILE.primaryEmail}</span>
+              </a>
+
+              <a
+                href={PROFILE.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="JM-AQUINO-Resume.pdf"
+                className="inline-flex min-h-11 items-center gap-2 rounded border border-[#2E302B] bg-[#1C1D1A] px-4 py-2.5 text-sm font-medium text-[#F5F2EB] transition-colors duration-150 hover:border-[#EB8647] hover:text-[#EB8647]"
+              >
+                <FileText className="h-4 w-4 text-[#EB8647]" aria-hidden="true" />
+                <span>Download Resume</span>
               </a>
 
               <button

@@ -78,11 +78,12 @@ export function UniverseSection({
               id="exploration-heading"
               className="mt-2 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.022em] text-[#171815] text-balance sm:text-4xl"
             >
-              Beyond a single academic major
+              Technical depth across web, support &amp; systems
             </h2>
             <p className="mt-3 max-w-[60ch] text-base leading-[1.65] text-[#52524B]">
-              Networking is my degree focus, not a fence. Select any discipline to inspect what I
-              have shipped in real builds, explored hands-on, or am still actively learning.
+              BSIT Networking Administration is my academic foundation, while my practical work
+              focuses on Web Development and IT Support. Select any area to inspect shipped builds
+              and hands-on experience.
             </p>
           </div>
 

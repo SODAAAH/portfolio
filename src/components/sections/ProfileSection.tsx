@@ -42,7 +42,7 @@ export function ProfileSection() {
 
             <div className="border-t border-[#D4CEC0] pt-5">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6B6A61]">
-                Off-screen interests
+                Core Focus Areas
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#52524B]">
                 {PROFILE.offScreenInterests.join(' · ')}

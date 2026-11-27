@@ -1,23 +1,48 @@
 interface ProjectDiagramProps {
   type: 'waters' | 'solar' | 'baon';
   caption: string;
+  tone?: 'light' | 'dark';
 }
 
-export function ProjectDiagram({ type, caption }: ProjectDiagramProps) {
+export function ProjectDiagram({ type, caption, tone = 'light' }: ProjectDiagramProps) {
+  const isDark = tone === 'dark';
+
   return (
-    <figure className="overflow-hidden rounded-lg border border-slate-800 bg-[#060913]">
-      <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#0B1120] px-3.5 py-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#9FB0CA]">
+    <figure
+      className={`overflow-hidden rounded border ${
+        isDark
+          ? 'border-[#2E302B] bg-[#1C1D1A] text-[#F5F2EB]'
+          : 'border-[#D4CEC0] bg-[#F5F2EB] text-[#171815]'
+      }`}
+    >
+      <div
+        className={`flex items-center justify-between border-b px-4 py-2 ${
+          isDark ? 'border-[#2E302B] bg-[#121311]' : 'border-[#D4CEC0] bg-[#EAE5DA]'
+        }`}
+      >
+        <span
+          className={`font-mono text-[11px] uppercase tracking-wider ${
+            isDark ? 'text-[#B8B3A6]' : 'text-[#52524B]'
+          }`}
+        >
           Architecture Schematic
         </span>
-        <span className="font-mono text-[11px] text-[#6F82A1]">SVG Blueprint</span>
+        <span className={`font-mono text-[11px] ${isDark ? 'text-[#EB8647]' : 'text-[#9E4712]'}`}>
+          Conceptual Diagram
+        </span>
       </div>
       <div className="p-4 sm:p-5">
         {type === 'waters' && <WatersBlueprint />}
         {type === 'solar' && <SolarBlueprint />}
         {type === 'baon' && <BaonBlueprint />}
       </div>
-      <figcaption className="border-t border-slate-800/80 bg-[#0B1120]/70 px-3.5 py-2 font-mono text-[11px] text-[#9FB0CA]">
+      <figcaption
+        className={`border-t px-4 py-2 font-mono text-[11px] ${
+          isDark
+            ? 'border-[#2E302B] bg-[#121311] text-[#B8B3A6]'
+            : 'border-[#D4CEC0] bg-[#FAF8F3] text-[#52524B]'
+        }`}
+      >
         {caption}
       </figcaption>
     </figure>
@@ -27,67 +52,67 @@ export function ProjectDiagram({ type, caption }: ProjectDiagramProps) {
 function WatersBlueprint() {
   return (
     <svg
-      viewBox="0 0 560 220"
+      viewBox="0 0 620 228"
       className="h-auto w-full"
       role="img"
       aria-label="Conceptual system topology for Mababanaba Waters showing PWA clients connecting to PHP 8 and PDO backend, MySQL database, Semaphore SMS, and VAPID Web Push"
     >
-      <rect x="14" y="24" width="136" height="58" rx="8" fill="#0B1120" stroke="#3B82F6" strokeOpacity="0.6" />
-      <text x="82" y="48" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="24" width="164" height="58" rx="4" fill="#FAF8F3" stroke="#D96B27" />
+      <text x="94" y="48" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Multi-Tenant PWA
       </text>
-      <text x="82" y="66" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="94" y="66" textAnchor="middle" fill="#52524B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Customer · Rider · Admin
       </text>
 
-      <rect x="14" y="128" width="136" height="58" rx="8" fill="#0B1120" stroke="#334155" />
-      <text x="82" y="152" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="132" width="164" height="58" rx="4" fill="#FAF8F3" stroke="#D4CEC0" />
+      <text x="94" y="156" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Service Worker
       </text>
-      <text x="82" y="170" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="94" y="174" textAnchor="middle" fill="#52524B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Offline Cache + Push
       </text>
 
-      <rect x="208" y="64" width="144" height="84" rx="8" fill="#111A2E" stroke="#60A5FA" strokeWidth="1.5" />
-      <text x="280" y="94" textAnchor="middle" fill="#60A5FA" fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <rect x="226" y="66" width="168" height="86" rx="4" fill="#121311" stroke="#D96B27" strokeWidth="1.5" />
+      <text x="310" y="96" textAnchor="middle" fill="#EB8647" fontSize="10" fontFamily="JetBrains Mono, monospace">
         CORE ENGINE
       </text>
-      <text x="280" y="114" textAnchor="middle" fill="#E8EEF7" fontSize="13" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <text x="310" y="116" textAnchor="middle" fill="#F5F2EB" fontSize="13" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         PHP 8 + PDO API
       </text>
-      <text x="280" y="132" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="310" y="134" textAnchor="middle" fill="#B8B3A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         RBAC · Cron · Migrations
       </text>
 
-      <rect x="410" y="16" width="136" height="52" rx="8" fill="#0B1120" stroke="#34D399" strokeOpacity="0.55" />
-      <text x="478" y="38" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="444" y="16" width="164" height="54" rx="4" fill="#FAF8F3" stroke="#15803D" />
+      <text x="526" y="39" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         MySQL / MariaDB
       </text>
-      <text x="478" y="55" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="526" y="56" textAnchor="middle" fill="#52524B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Orders · Stock · Points
       </text>
 
-      <rect x="410" y="84" width="136" height="52" rx="8" fill="#0B1120" stroke="#8B7CF6" strokeOpacity="0.55" />
-      <text x="478" y="106" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
-        Semaphore & VAPID
+      <rect x="444" y="86" width="164" height="54" rx="4" fill="#FAF8F3" stroke="#D96B27" />
+      <text x="526" y="109" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+        Semaphore &amp; VAPID
       </text>
-      <text x="478" y="123" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="526" y="126" textAnchor="middle" fill="#52524B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         SMS OTP + Web Push
       </text>
 
-      <rect x="410" y="152" width="136" height="52" rx="8" fill="#0B1120" stroke="#334155" />
-      <text x="478" y="174" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="444" y="156" width="164" height="54" rx="4" fill="#FAF8F3" stroke="#D4CEC0" />
+      <text x="526" y="179" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         QR Payment Proof
       </text>
-      <text x="478" y="191" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="526" y="196" textAnchor="middle" fill="#52524B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         GCash / Maya Tracking
       </text>
 
-      <path d="M150 53 H179 V95 H208" fill="none" stroke="#3B82F6" strokeWidth="1.5" />
-      <path d="M150 157 H179 V120 H208" fill="none" stroke="#64748B" strokeWidth="1.5" strokeDasharray="4 4" />
-      <path d="M352 90 H381 V42 H410" fill="none" stroke="#34D399" strokeWidth="1.5" />
-      <path d="M352 108 H410" fill="none" stroke="#8B7CF6" strokeWidth="1.5" />
-      <path d="M352 126 H381 V178 H410" fill="none" stroke="#64748B" strokeWidth="1.5" />
+      <path d="M176 53 H201 V96 H226" fill="none" stroke="#D96B27" strokeWidth="1.5" />
+      <path d="M176 161 H201 V122 H226" fill="none" stroke="#6B6A61" strokeWidth="1.5" strokeDasharray="4 4" />
+      <path d="M394 92 H419 V43 H444" fill="none" stroke="#15803D" strokeWidth="1.5" />
+      <path d="M394 113 H444" fill="none" stroke="#D96B27" strokeWidth="1.5" />
+      <path d="M394 130 H419 V183 H444" fill="none" stroke="#6B6A61" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -95,65 +120,65 @@ function WatersBlueprint() {
 function SolarBlueprint() {
   return (
     <svg
-      viewBox="0 0 560 220"
+      viewBox="0 0 620 228"
       className="h-auto w-full"
       role="img"
       aria-label="Conceptual data flow for SolarScope showing Deye Cloud and CSV/Excel ingestion into Pandas and FastAPI trapezoidal integration, then ECharts and PDF reporting"
     >
-      <rect x="14" y="34" width="140" height="58" rx="8" fill="#0B1120" stroke="#3B82F6" strokeOpacity="0.6" />
-      <text x="84" y="58" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="34" width="164" height="58" rx="4" fill="#121311" stroke="#EB8647" />
+      <text x="94" y="58" textAnchor="middle" fill="#F5F2EB" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Telemetry Sources
       </text>
-      <text x="84" y="76" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="94" y="76" textAnchor="middle" fill="#B8B3A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Deye Cloud · CSV / XLSX
       </text>
 
-      <rect x="14" y="128" width="140" height="54" rx="8" fill="#0B1120" stroke="#334155" />
-      <text x="84" y="151" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="132" width="164" height="56" rx="4" fill="#121311" stroke="#2E302B" />
+      <text x="94" y="155" textAnchor="middle" fill="#F5F2EB" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         SHA-256 Guard
       </text>
-      <text x="84" y="168" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="94" y="172" textAnchor="middle" fill="#B8B3A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Deduplication + Blob
       </text>
 
-      <rect x="206" y="42" width="154" height="136" rx="8" fill="#111A2E" stroke="#60A5FA" strokeWidth="1.5" />
-      <text x="283" y="68" textAnchor="middle" fill="#60A5FA" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+      <rect x="224" y="42" width="172" height="142" rx="4" fill="#121311" stroke="#EB8647" strokeWidth="1.5" />
+      <text x="310" y="68" textAnchor="middle" fill="#EB8647" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         FASTAPI + PANDAS/NUMPY
       </text>
       <path
-        d="M226 128 L248 112 L270 92 L294 86 L318 106 L340 128 Z"
-        fill="#3B82F6"
-        fillOpacity="0.18"
-        stroke="#60A5FA"
+        d="M248 130 L272 114 L296 92 L322 86 L346 108 L370 130 Z"
+        fill="#D96B27"
+        fillOpacity="0.22"
+        stroke="#EB8647"
         strokeWidth="1.5"
       />
-      <text x="283" y="148" textAnchor="middle" fill="#E8EEF7" fontSize="11.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <text x="310" y="152" textAnchor="middle" fill="#F5F2EB" fontSize="11.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Trapezoidal Energy Math
       </text>
-      <text x="283" y="165" textAnchor="middle" fill="#9FB0CA" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+      <text x="310" y="169" textAnchor="middle" fill="#B8B3A6" fontSize="9" fontFamily="JetBrains Mono, monospace">
         Standby Loss · Tariff Sim
       </text>
 
-      <rect x="410" y="34" width="136" height="60" rx="8" fill="#0B1120" stroke="#34D399" strokeOpacity="0.55" />
-      <text x="478" y="59" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="444" y="34" width="164" height="60" rx="4" fill="#121311" stroke="#4ADE80" />
+      <text x="526" y="59" textAnchor="middle" fill="#F5F2EB" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         React 19 + ECharts
       </text>
-      <text x="478" y="77" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        Generation · Battery · Grid
+      <text x="526" y="77" textAnchor="middle" fill="#B8B3A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+        Solar · Battery · Grid
       </text>
 
-      <rect x="410" y="124" width="136" height="60" rx="8" fill="#0B1120" stroke="#8B7CF6" strokeOpacity="0.55" />
-      <text x="478" y="149" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
-        Upgrade & PDF Lab
+      <rect x="444" y="128" width="164" height="60" rx="4" fill="#121311" stroke="#2E302B" />
+      <text x="526" y="153" textAnchor="middle" fill="#F5F2EB" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+        Upgrade &amp; PDF Lab
       </text>
-      <text x="478" y="167" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="526" y="171" textAnchor="middle" fill="#B8B3A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         TEI Cost · ReportLab PDF
       </text>
 
-      <path d="M154 63 H180 V88 H206" fill="none" stroke="#3B82F6" strokeWidth="1.5" />
-      <path d="M154 155 H180 V132 H206" fill="none" stroke="#64748B" strokeWidth="1.5" />
-      <path d="M360 88 H385 V64 H410" fill="none" stroke="#34D399" strokeWidth="1.5" />
-      <path d="M360 132 H385 V154 H410" fill="none" stroke="#8B7CF6" strokeWidth="1.5" />
+      <path d="M176 63 H200 V90 H224" fill="none" stroke="#EB8647" strokeWidth="1.5" />
+      <path d="M176 160 H200 V134 H224" fill="none" stroke="#6B6A61" strokeWidth="1.5" />
+      <path d="M396 90 H420 V64 H444" fill="none" stroke="#4ADE80" strokeWidth="1.5" />
+      <path d="M396 134 H420 V158 H444" fill="none" stroke="#B8B3A6" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -161,62 +186,62 @@ function SolarBlueprint() {
 function BaonBlueprint() {
   return (
     <svg
-      viewBox="0 0 560 220"
+      viewBox="0 0 620 228"
       className="h-auto w-full"
       role="img"
       aria-label="Conceptual on-device architecture for BaonPlan showing ML Kit OCR and EXIF scrubbing feeding integer-centavo accounting and Room SQLite with biometric lock"
     >
-      <rect x="16" y="28" width="144" height="62" rx="8" fill="#0B1120" stroke="#8B7CF6" strokeOpacity="0.6" />
-      <text x="88" y="53" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="28" width="164" height="62" rx="4" fill="#FAF8F3" stroke="#D96B27" />
+      <text x="94" y="53" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Loan Screenshot Input
       </text>
-      <text x="88" y="72" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        Google ML Kit On-Device OCR
+      <text x="94" y="72" textAnchor="middle" fill="#52524B" fontSize="9" fontFamily="JetBrains Mono, monospace">
+        ML Kit On-Device OCR
       </text>
 
-      <rect x="16" y="128" width="144" height="62" rx="8" fill="#0B1120" stroke="#34D399" strokeOpacity="0.55" />
-      <text x="88" y="153" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <rect x="12" y="132" width="164" height="62" rx="4" fill="#FAF8F3" stroke="#15803D" />
+      <text x="94" y="157" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         EXIF Metadata Scrub
       </text>
-      <text x="88" y="172" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <text x="94" y="176" textAnchor="middle" fill="#52524B" fontSize="9" fontFamily="JetBrains Mono, monospace">
         Local Privacy Sanitizer
       </text>
 
-      <rect x="208" y="42" width="148" height="136" rx="8" fill="#111A2E" stroke="#60A5FA" strokeWidth="1.5" />
-      <text x="282" y="70" textAnchor="middle" fill="#60A5FA" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+      <rect x="226" y="42" width="168" height="140" rx="4" fill="#121311" stroke="#D96B27" strokeWidth="1.5" />
+      <text x="310" y="70" textAnchor="middle" fill="#EB8647" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         KOTLIN + COMPOSE M3
       </text>
-      <text x="282" y="100" textAnchor="middle" fill="#E8EEF7" fontSize="13" fontWeight="600" fontFamily="DM Sans, sans-serif">
+      <text x="310" y="100" textAnchor="middle" fill="#F5F2EB" fontSize="13" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
         Centavo Ledger
       </text>
-      <text x="282" y="120" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        Exact Integer Math (0 Drift)
+      <text x="310" y="120" textAnchor="middle" fill="#B8B3A6" fontSize="9" fontFamily="JetBrains Mono, monospace">
+        Integer Math (0 Drift)
       </text>
-      <rect x="228" y="136" width="108" height="26" rx="5" fill="#060913" stroke="#334155" />
-      <text x="282" y="153" textAnchor="middle" fill="#E8EEF7" fontSize="10" fontFamily="JetBrains Mono, monospace">
+      <rect x="250" y="138" width="120" height="26" rx="3" fill="#1C1D1A" stroke="#2E302B" />
+      <text x="310" y="155" textAnchor="middle" fill="#F5F2EB" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         Biometric App Lock
       </text>
 
-      <rect x="404" y="28" width="140" height="62" rx="8" fill="#0B1120" stroke="#3B82F6" strokeOpacity="0.6" />
-      <text x="474" y="53" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
-        Room SQLite + Store
+      <rect x="444" y="28" width="164" height="62" rx="4" fill="#FAF8F3" stroke="#D4CEC0" />
+      <text x="526" y="53" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+        Room SQLite + DataStore
       </text>
-      <text x="474" y="72" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        100% Offline Persistence
-      </text>
-
-      <rect x="404" y="128" width="140" height="62" rx="8" fill="#0B1120" stroke="#334155" />
-      <text x="474" y="153" textAnchor="middle" fill="#E8EEF7" fontSize="12" fontWeight="600" fontFamily="DM Sans, sans-serif">
-        Portable Backups
-      </text>
-      <text x="474" y="172" textAnchor="middle" fill="#9FB0CA" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        JSON / CSV Export & CI
+      <text x="526" y="72" textAnchor="middle" fill="#52524B" fontSize="9" fontFamily="JetBrains Mono, monospace">
+        100% Offline Local DB
       </text>
 
-      <path d="M160 59 H184 V88 H208" fill="none" stroke="#8B7CF6" strokeWidth="1.5" />
-      <path d="M160 159 H184 V130 H208" fill="none" stroke="#34D399" strokeWidth="1.5" />
-      <path d="M356 88 H380 V59 H404" fill="none" stroke="#3B82F6" strokeWidth="1.5" />
-      <path d="M356 130 H380 V159 H404" fill="none" stroke="#64748B" strokeWidth="1.5" />
+      <rect x="444" y="132" width="164" height="62" rx="4" fill="#FAF8F3" stroke="#15803D" />
+      <text x="526" y="157" textAnchor="middle" fill="#171815" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+        Backup &amp; CI Checks
+      </text>
+      <text x="526" y="176" textAnchor="middle" fill="#52524B" fontSize="9" fontFamily="JetBrains Mono, monospace">
+        JSON / CSV · GH Actions
+      </text>
+
+      <path d="M176 59 H201 V90 H226" fill="none" stroke="#D96B27" strokeWidth="1.5" />
+      <path d="M176 163 H201 V130 H226" fill="none" stroke="#15803D" strokeWidth="1.5" />
+      <path d="M394 90 H419 V59 H444" fill="none" stroke="#6B6A61" strokeWidth="1.5" />
+      <path d="M394 130 H419 V163 H444" fill="none" stroke="#15803D" strokeWidth="1.5" />
     </svg>
   );
 }

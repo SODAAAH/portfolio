@@ -18,6 +18,7 @@ export interface CertificationItem {
   provider: string;
   title: string;
   date: string;
+  kind: string;
 }
 
 export interface SeminarItem {
@@ -43,32 +44,34 @@ export const PROFILE = {
   name: 'JM Aquino',
   displayName: 'JM AQUINO',
   initials: 'JMA',
-  shortInitials: 'JM',
   handle: 'SODAAAH',
+  archiveTitle: 'The Curiosity Archive',
   tagline: 'Curiosity has no boundaries.',
-  roleLine: 'IT Student | Network Administration | Technology Enthusiast',
+  closingThesis: 'It started with curiosity. It continues with everything I have yet to discover.',
+  roleLine: 'IT Student · Network Administration · Technology Enthusiast',
+  heroHeadline: 'IT STARTED WITH AN APK ERROR.',
   heroIntro:
-    'An IT student, technology enthusiast, and lifelong explorer of the things that make technology work.',
+    "I'm JM Aquino, an IT student specializing in Network Administration, exploring the many ways technology can be understood, improved, and built.",
   location: 'Tarlac City, Philippines',
   university: 'Tarlac State University',
   degree: 'BS Information Technology — Major in Network Administration',
   profileImagePath: '/images/profile.jpg',
   storyParagraphs: [
-    "I've always been curious about how things work behind the screen.",
-    'It started with something as simple as trying to install a Minecraft Pocket Edition APK on a phone that refused to cooperate. Parsing errors, failed installs, and late-night searches never really discouraged me—they pulled me deeper in until I figured out how to make things run.',
-    'That same curiosity followed me from exploring phones and recording early YouTube videos, through gaming and TVL-ICT Windows Server labs in senior high school, and into pursuing a BS in Information Technology majoring in Network Administration at Tarlac State University.',
-    'Even with networking as my formal major, I have never treated it as a fence. I enjoy crossing between disciplines—building full-stack web apps, writing native Android software, inspecting hardware performance, customizing operating systems, and connecting APIs to solve practical problems.',
-    'One of my biggest personal milestones was building an entire capstone system essentially from the ground up, starting with very little backend knowledge and learning databases, migrations, SMS OTPs, and push services along the way. I use AI as a learning companion to explore ideas, question its output, and study how things actually behave in practice.',
-    "I don't claim to know everything. I simply enjoy discovering what I don't know yet—and I'm always ready to start learning again."
+    "I've always been curious about how things work.",
+    'It started with something as simple as trying to install a Minecraft Pocket Edition APK on a phone that refused to cooperate. Parsing errors, failed installs, and countless searches never really discouraged me. I just wanted to make it work.',
+    'That same curiosity followed me through phones, recording videos, gaming, server configuration, and eventually software development.',
+    "Today, I'm an IT student specializing in Network Administration, but I've never treated my major as a boundary. I enjoy exploring unfamiliar technologies, experimenting with systems, building applications, and understanding what happens behind the scenes.",
+    'One of my biggest milestones was developing an entire capstone system, starting with very little knowledge and learning what I needed along the way.',
+    "I don't claim to know everything. I simply enjoy discovering what I don't know yet. And I'm always willing to start learning again."
   ],
   personalTraits: [
-    'Introverted and observant—prefers letting finished work speak',
+    'Introverted, quiet, and observant—prefers letting finished work speak',
     'Commits fully once focused on a problem or build',
-    'Uses AI as an investigative study partner, not a black box'
+    'Uses AI as an investigative study companion, testing and questioning every result'
   ],
   offScreenInterests: ['Anime', 'K-Dramas', 'Manhwa', 'Webtoons', 'League of Legends', 'Mobile Legends'],
   contactMessage:
-    'Open to OJT opportunities, IT & network administration internships, junior engineering roles, and thoughtful technical collaborations.',
+    'Open to OJT opportunities, IT & network administration internships, future IT opportunities, and meaningful technical collaboration.',
   primaryEmail: 'jahnmichaelaquino@gmail.com'
 };
 
@@ -102,14 +105,14 @@ export const EDUCATION: EducationItem[] = [
     program: 'Bachelor of Science in Information Technology — Major in Networking Administration',
     period: '2023–2027',
     location: 'Tarlac City, Philippines',
-    note: 'Fourth-year student focusing on network infrastructure, systems administration, and full-cycle software capstone development.'
+    note: 'Fourth-year student focusing on network administration, systems workflows, and full-cycle capstone development.'
   },
   {
     institution: 'Tarlac National High School',
     program: 'Senior High School — TVL-ICT Strand',
-    period: 'Graduated 2023',
+    period: 'Graduated with Honors · 2023',
     location: 'Tarlac City, Philippines',
-    note: 'Graduated with Honors; hands-on configuration of Microsoft Windows Server environments and TESDA technical competency tasks.'
+    note: 'Hands-on configuration of Microsoft Windows Server environments and TESDA practical technical tasks.'
   }
 ];
 
@@ -117,12 +120,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     provider: 'Cisco Networking Academy',
     title: 'Junior Cybersecurity Analyst Career Path',
-    date: 'May 2026'
+    date: 'May 2026',
+    kind: 'Training Credential'
   },
   {
     provider: 'Cisco Networking Academy',
     title: 'CCNA: Introduction to Networks',
-    date: 'January 2025'
+    date: 'January 2025',
+    kind: 'Course Training Credential'
   }
 ];
 
@@ -147,9 +152,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'TSU Library',
     period: 'August 2025 – October 2025',
     responsibilities: [
-      'Assisted library patrons in locating resources and navigating catalog systems.',
-      'Supported library staff with clerical duties and workflow organization.',
-      'Maintained orderly study areas and supported daily operations.'
+      'Guided library patrons in locating resources and navigating catalog systems.',
+      'Assisted library staff with clerical duties and daily workflow organization.',
+      'Maintained orderly study areas.'
     ]
   }
 ];
@@ -158,7 +163,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'networking',
     category: 'Networking & Systems',
-    summary: 'Core academic foundation and practical troubleshooting across local systems and network layers.',
+    summary: 'Core coursework and practical troubleshooting across local systems and networks.',
     items: [
       'Technical Troubleshooting',
       'Windows Services',
@@ -169,32 +174,32 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'programming',
-    category: 'Programming',
-    summary: 'Languages used across coursework, backend services, native Android apps, and web tools.',
+    category: 'Programming Languages',
+    summary: 'Languages used across coursework, web backends, native Android, and scripts.',
     items: ['Kotlin', 'Python', 'TypeScript', 'JavaScript', 'PHP', 'SQL']
   },
   {
     id: 'web-mobile',
-    category: 'Web & Mobile',
-    summary: 'Frameworks and UI toolkits used to build responsive web applications and offline Android software.',
+    category: 'Web & Mobile Development',
+    summary: 'UI toolkits and server frameworks used to build web apps and offline Android tools.',
     items: ['React', 'FastAPI', 'Node.js', 'Jetpack Compose', 'Tailwind CSS', 'HTML', 'CSS']
   },
   {
     id: 'databases',
     category: 'Databases & Storage',
-    summary: 'Relational engines, local mobile persistence, and cloud object storage used in shipped builds.',
+    summary: 'Relational engines, local mobile persistence, and cloud object storage.',
     items: ['MySQL', 'MariaDB', 'SQLite', 'Room Database', 'DataStore', 'Vercel Blob']
   },
   {
     id: 'data',
     category: 'Data Processing & Visualization',
-    summary: 'Numerical computation, telemetry aggregation, interactive charting, and PDF generation.',
+    summary: 'Numerical computation, telemetry analysis, charting, and PDF generation.',
     items: ['Pandas', 'NumPy', 'Apache ECharts', 'ReportLab']
   },
   {
     id: 'tools',
     category: 'Tools & Testing',
-    summary: 'Version control, CI pipelines, IDE workflows, and automated browser/unit verification.',
+    summary: 'Version control, CI automation, IDEs, and unit/browser verification tools.',
     items: [
       'Git',
       'GitHub',

@@ -15,6 +15,12 @@ export interface FlagshipProject {
   learned: string;
   githubUrl: string;
   liveUrl?: string;
+  screenshotPath?: string;
+  screenshotWidth?: number;
+  screenshotHeight?: number;
+  screenshotAlt?: string;
+  visualCaption: string;
+  visualKind: 'screenshot' | 'conceptual';
   diagramLabel: string;
   diagramType: 'waters' | 'solar' | 'baon';
 }
@@ -41,13 +47,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Web-Based Water Refilling Station Management System with Ordering and Delivery in Barangay Mababanaba',
     type: 'College Capstone Project',
     year: '2026',
-    tagline: 'Multi-tenant PWA unifying local water station ordering, delivery dispatch, and operations.',
+    tagline: 'Multi-tenant PWA unifying local water station ordering, delivery dispatch, and daily operations.',
     description:
-      'A web-based water refilling station management platform designed to consolidate customer ordering, delivery dispatch, inventory monitoring, and daily station operations in Barangay Mababanaba.',
+      'A multi-tenant Progressive Web App built to bring customer ordering, delivery dispatch, inventory monitoring, and payment verification into one workflow for water refilling stations in Barangay Mababanaba.',
     purpose:
-      'Local water refilling stations often juggle phone/chat orders, paper logs, and manual delivery tracking across separate workflows. This system brings customer ordering, payment verification, rider dispatch, and station inventory into one cohesive platform.',
+      'Local water refilling stations often juggle phone or chat orders, paper logs, and manual delivery tracking across separate tools. This system consolidates customer ordering, QR payment-proof checks, rider dispatch, and station inventory into one shared platform.',
     contribution:
-      'I personally handled essentially the entire system development—from database schema design and backend PHP endpoints to the multi-tenant Progressive Web App interface, external service integrations, and automated testing.',
+      'I handled essentially the entire system development—from database schema design and PHP 8 + PDO endpoints to the Progressive Web App interface, external service integrations, automated migrations, and security/regression tests.',
     stack: ['Vanilla JavaScript', 'Tailwind CSS', 'PHP 8', 'PDO', 'MySQL / MariaDB'],
     capabilities: [
       'Multi-tenant Progressive Web App',
@@ -65,15 +71,21 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'PHP security and regression tests'
     ],
     challenges: [
-      'Coordinating multi-tenant data isolation and role permissions across station staff, riders, and customers using raw PHP 8 + PDO.',
-      'Connecting unreliable real-world workflows—offline service-worker caching, SMS OTP verification, VAPID push alerts, and manual QR payment-proof verification—into predictable state transitions.',
+      'Coordinating multi-tenant data isolation and role permissions across customers, riders, and station admins in raw PHP 8 + PDO.',
+      'Connecting real-world workflows—offline service-worker caching, SMS OTP verification, VAPID push alerts, and QR payment-proof tracking—into predictable state transitions.',
       'Keeping schema changes repeatable with automated migrations and verifying core paths with PHP security and regression tests.'
     ],
     learned:
-      'Starting with very little backend experience, this capstone forced me to learn relational data modeling, secure PDO queries, third-party API integrations, background cron jobs, and how dozens of moving parts fit together into one dependable product.',
+      'Starting with very little backend experience, this capstone forced me to learn relational data modeling, PDO query hygiene, third-party APIs, background cron tasks, and how dozens of moving parts fit together into one dependable system.',
     githubUrl: 'https://github.com/SODAAAH/mababanaba-water-system',
     liveUrl: 'https://mbbnbwater.com',
-    diagramLabel: 'Conceptual System Topology — not an application screenshot',
+    screenshotPath: '/images/mababanaba-waters.webp',
+    screenshotWidth: 540,
+    screenshotHeight: 1168,
+    screenshotAlt: 'Mababanaba Waters customer-facing PWA dashboard showing loyalty points, quick reorder, and available water stations',
+    visualCaption: 'Live customer PWA dashboard captured in mobile orientation from mbbnbwater.com.',
+    visualKind: 'screenshot',
+    diagramLabel: 'Conceptual System Topology — architectural overview inside technical dossier',
     diagramType: 'waters'
   },
   {
@@ -83,13 +95,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     fullTitle: 'SolarScope — Solar Energy Analytics & Telemetry Platform',
     type: 'Personal Project',
     year: '2026',
-    tagline: 'Telemetry diagnostics, energy-balance math, and local utility cost modeling.',
+    tagline: 'Telemetry diagnostics, trapezoidal energy math, and Tarlac Electric Inc. cost modeling.',
     description:
       'A solar energy analytics and telemetry platform built to help users understand solar generation, battery performance, grid consumption, and real electricity costs.',
     purpose:
-      'Raw inverter portals and spreadsheet exports rarely answer practical homeowner questions like how much energy is lost to standby overhead, whether a battery upgrade pays off, or what local utility bills would look like without solar.',
+      'Raw inverter portals and spreadsheet exports rarely answer practical questions like how much energy is lost to standby overhead, whether a battery upgrade pays off, or what utility bills would look like without solar.',
     contribution:
-      'Designed and built the FastAPI numerical backend, React 19 + TypeScript analytics interface, multi-file ingestion pipeline, energy-balance engine, and PDF report generator.',
+      'Designed and built the Python + FastAPI numerical backend, React 19 + TypeScript analytics interface, Excel/CSV ingestion pipeline with SHA-256 deduplication, energy-balance engine, and ReportLab PDF reporting.',
     stack: [
       'Python',
       'FastAPI',
@@ -107,7 +119,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Grid consumption analysis',
       'Timestamp-based trapezoidal energy calculations',
       'Energy-balance diagnostics',
-      'Standby loss modeling',
+      'Standby-loss modeling',
       'Tarlac Electric Inc. utility cost estimation',
       'Multi-file Excel and CSV importing',
       'SHA-256 deduplication',
@@ -116,15 +128,21 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Vercel Blob persistence'
     ],
     challenges: [
-      'Handling irregular telemetry intervals accurately by integrating power curves over real timestamps using trapezoidal numerical integration.',
-      'Detecting overlapping or duplicate Excel/CSV exports cleanly via SHA-256 content hashing before aggregating into historical datasets.',
-      'Translating local Tarlac Electric Inc. tariff structures and inverter standby losses into clear visual charts and printable PDF diagnostics.'
+      'Integrating irregular telemetry intervals accurately by calculating energy over real timestamps with trapezoidal numerical integration.',
+      'Detecting overlapping or duplicate Excel and CSV exports cleanly via SHA-256 content hashing before aggregating datasets.',
+      'Translating Tarlac Electric Inc. tariff structures and inverter standby losses into interactive ECharts visuals and printable PDF diagnostics.'
     ],
     learned:
-      'Combining Python data engineering (Pandas/NumPy) with FastAPI and a responsive React 19 + ECharts frontend showed me how software turns noisy physical telemetry into decisions people can act on.',
+      'Combining Pandas and NumPy numerical processing with FastAPI and a React 19 + ECharts frontend showed me how software turns noisy physical telemetry into decisions homeowners can act on.',
     githubUrl: 'https://github.com/SODAAAH/SolarScope',
     liveUrl: 'https://solarscope-phi.vercel.app/',
-    diagramLabel: 'Conceptual Telemetry Pipeline — not an application screenshot',
+    screenshotPath: '/images/solarscope.webp',
+    screenshotWidth: 1200,
+    screenshotHeight: 1090,
+    screenshotAlt: 'SolarScope live telemetry dashboard showing real-time inverter power flow, accumulative production, and household metrics',
+    visualCaption: 'Live telemetry dashboard captured from solarscope-phi.vercel.app showing inverter power flow and daily metrics.',
+    visualKind: 'screenshot',
+    diagramLabel: 'Conceptual Telemetry Pipeline — architectural overview inside technical dossier',
     diagramType: 'solar'
   },
   {
@@ -134,13 +152,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     fullTitle: 'BaonPlan — Offline-First Personal Finance & Debt Tracker',
     type: 'Personal Project',
     year: '2026',
-    tagline: 'Privacy-first native Android finance companion with on-device OCR and exact centavo math.',
+    tagline: 'Privacy-conscious native Android finance companion with on-device OCR and integer-centavo math.',
     description:
-      'An offline-first personal finance and debt tracking Android application engineered for allowance planning, expenses, savings goals, and payment schedules without requiring a cloud account.',
+      'An offline-first Android personal finance and debt tracking application engineered for allowance tracking, expenses, savings goals, and payment schedules without cloud accounts.',
     purpose:
-      'Students managing allowances, shared expenses, and loan schedules need fast, private tracking that works everywhere—even without mobile data—without rounding errors or uploading financial screenshots to external servers.',
+      'Students tracking allowances, shared expenses, and loan schedules need fast, private accounting that works without mobile data—without floating-point drift or uploading sensitive screenshots to external servers.',
     contribution:
-      'Built the native Android architecture in Kotlin and Jetpack Compose, including Room SQLite persistence, exact integer-centavo accounting, on-device ML Kit OCR, EXIF stripping, and GitHub Actions CI checks.',
+      'Built the native Android architecture in Kotlin and Jetpack Compose with Material 3, Room SQLite persistence, exact integer-centavo arithmetic, Google ML Kit on-device OCR, EXIF metadata removal, and GitHub Actions CI checks.',
     stack: [
       'Kotlin',
       'Jetpack Compose',
@@ -164,14 +182,16 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Automated CI checks'
     ],
     challenges: [
-      'Avoiding floating-point drift in financial totals by standardizing calculations around integer-centavo arithmetic.',
-      'Extracting structured amounts and dates from loan screenshots completely on-device via Google ML Kit while stripping EXIF metadata for privacy.',
-      'Designing portable JSON and CSV backup/restore flows paired with biometric app locking in a 100% offline environment.'
+      'Eliminating floating-point rounding drift in financial totals by performing calculations strictly in integer centavos.',
+      'Extracting structured amounts and dates from loan screenshots completely on-device via Google ML Kit while stripping EXIF metadata.',
+      'Designing portable JSON and CSV backup/restore flows paired with biometric app locking in an offline-first environment.'
     ],
     learned:
-      'Deepened my understanding of native Android state management, Room database design, privacy-conscious media handling, and disciplined CI verification for mobile releases.',
+      'Deepened my understanding of native Android state management, Room database design, privacy-conscious media handling, and disciplined CI checks for mobile software.',
     githubUrl: 'https://github.com/SODAAAH/BaonPlan',
-    diagramLabel: 'Conceptual On-Device Architecture — not an application screenshot',
+    visualCaption: 'Conceptual Material 3 product illustration — native Android APK without live web deployment.',
+    visualKind: 'conceptual',
+    diagramLabel: 'Conceptual On-Device Architecture — architectural overview inside technical dossier',
     diagramType: 'baon'
   }
 ];
@@ -183,11 +203,11 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     year: '2026',
     category: 'Native Android · Study Tool',
     summary:
-      'A 100% offline native Android student reviewer with zero network permissions that converts local PDF, DOCX, PPTX, TXT, Markdown, and XLSX files into active recall decks, SuperMemo-2 spaced repetition schedules, and timed mock exams.',
+      'A 100% offline native Android student reviewer with zero network permissions that turns local PDF, DOCX, PPTX, TXT, Markdown, and XLSX files into active recall decks, SuperMemo-2 spaced repetition schedules, and timed mock exams.',
     details: [
-      'Deterministic algorithmic generator producing 6 question types with Jaccard deduplication and 0 MB required model weights.',
-      'Streaming document parsers built for budget devices, plus Room SQLite WAL mode and ZIP backup/restore.',
-      'Optional isolated llama.cpp runtime (NDK/JNI) for Qwen3.5-2B GGUF models with RAM pre-flight checks (>= 2.5 GB free) and automatic fallback.'
+      'Deterministic rule-based generator producing 6 question types with 0 MB required model weights and streaming parsers built for budget devices.',
+      'Room SQLite persistence with WAL mode, document provenance tracking, and ZIP backup/restore.',
+      'Optional isolated llama.cpp runtime (NDK/JNI) for local Qwen3.5-2B GGUF inference with RAM pre-flight checks and automatic algorithmic fallback.'
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room SQLite', 'DataStore', 'C++17 / JNI'],
     githubUrl: 'https://github.com/SODAAAH/Offline-Reviewer',
@@ -200,11 +220,11 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     year: '2026',
     category: 'Experimental PWA · Spatial Web',
     summary:
-      'A slow-messaging distance airmail web app where letters travel across real geographic distance using physical speed models instead of instant delivery.',
+      'An intimate slow-messaging distance airmail PWA where letters travel across real geographic coordinates using physical speed models instead of instant delivery.',
     details: [
-      'PostGIS geodesic distance calculations paired with Upstash QStash delayed delivery scheduling.',
-      'Live courier route tracking on Mapbox GL with en-route atmospheric weather context and Web Push arrival alerts.',
-      'Interactive wax-seal opening animation with procedural Web Audio sound synthesis and a keepsake archive.'
+      'Supabase PostGIS spherical geodesic distance calculations paired with Upstash QStash delayed delivery scheduling.',
+      'Live courier route tracking on Mapbox GL with en-route weather context and Web Push arrival alerts.',
+      'Interactive vintage wax-seal opening animation with procedural Web Audio sound synthesis and a keepsake archive.'
     ],
     stack: ['Next.js 14', 'TypeScript', 'Supabase PostGIS', 'Upstash QStash', 'Mapbox GL', 'Serwist'],
     githubUrl: 'https://github.com/SODAAAH/msg4u'
@@ -215,11 +235,11 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     year: '2026',
     category: 'Interactive Tool · Game Companion',
     summary:
-      'A deterministic mathematical pacing engine, daily event roadmap checklist, diamond budget tracker, and draw-history analyzer for Mobile Legends: Bang Bang event planning.',
+      'A deterministic mathematical pacing engine, 31-day event roadmap checklist, diamond budget tracker, and draw-history analyzer for Mobile Legends: Bang Bang event planning.',
     details: [
-      'Compares planned recharge tasks against actual draws, blue/promo diamonds spent, and target milestones.',
-      'Logs individual draws with rolling average distribution charts and statistical sample analysis.',
-      'Includes local storage persistence, JSON/CSV import/export, and Vitest unit tests.'
+      'Isolates true remnant average per draw by deducting claimed milestone bonuses against 100, 110, and 115 draw targets.',
+      'Logs individual draws alongside rolling distribution analysis, diamond reserves, and real-money recharge tracking.',
+      'Includes local persistence, JSON/CSV import and export, and Vitest unit coverage.'
     ],
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest'],
     githubUrl: 'https://github.com/SODAAAH/topup',

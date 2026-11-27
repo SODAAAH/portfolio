@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 
 export function useActiveSection(sectionIds: string[]): string {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'universe-hero');
+  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'hero');
 
   useEffect(() => {
     const updateActive = () => {
       const triggerOffset = 140;
-      let current = sectionIds[0] ?? 'universe-hero';
+      let current = sectionIds[0] ?? 'hero';
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);

@@ -1,88 +1,90 @@
-import { ArrowDownRight, Compass, Terminal } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
-import { NetworkUniverse } from '../visuals/NetworkUniverse';
+import { HeroWorkbenchPlate } from '../visuals/HeroWorkbenchPlate';
 
 interface HeroSectionProps {
   motionReduced: boolean;
   onNavigateSection: (sectionId: string) => void;
-  onOpenOs: () => void;
 }
 
-export function HeroSection({ motionReduced, onNavigateSection, onOpenOs }: HeroSectionProps) {
+export function HeroSection({ motionReduced, onNavigateSection }: HeroSectionProps) {
   return (
     <section
-      id="universe-hero"
+      id="hero"
       aria-labelledby="hero-heading"
-      className="universe-grid radial-backdrop relative border-b border-slate-800/80 pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
+      className="editorial-grid-paper border-b border-[#D4CEC0] bg-[#F5F2EB] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8">
-        <div className="space-y-7">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#9FB0CA]">
-            <span className="text-[#60A5FA]">{PROFILE.handle}</span>
-            <span aria-hidden="true" className="text-slate-600">
-              ·
-            </span>
-            <span>{PROFILE.location}</span>
-            <span aria-hidden="true" className="text-slate-600">
-              ·
-            </span>
-            <span>{PROFILE.university}</span>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.95fr] lg:gap-14 lg:px-8">
+        <div className="space-y-7 pt-2">
+          <div className="space-y-1 text-xs font-medium text-[#52524B]">
+            <p className="text-[#9E4712]">{PROFILE.archiveTitle}</p>
+            <p>{PROFILE.roleLine}</p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             <h1
               id="hero-heading"
-              className="font-display text-5xl font-bold tracking-tight text-[#E8EEF7] sm:text-6xl lg:text-7xl"
+              className="font-display text-4xl font-semibold leading-[1.03] tracking-[-0.028em] text-[#171815] text-balance sm:text-6xl lg:text-[4.5rem]"
             >
-              {PROFILE.displayName}
+              {PROFILE.heroHeadline}
             </h1>
-            <p className="font-display text-2xl font-medium tracking-tight text-[#60A5FA] sm:text-3xl">
-              "{PROFILE.tagline}"
+
+            <p className="max-w-[56ch] text-base leading-[1.65] text-[#52524B] sm:text-lg">
+              {PROFILE.heroIntro}
             </p>
           </div>
 
-          <p className="max-w-prose text-base leading-relaxed text-[#E8EEF7]/90 sm:text-lg">
-            {PROFILE.heroIntro}
+          <p className="font-display text-xl italic text-[#9E4712] sm:text-2xl">
+            “{PROFILE.tagline}”
           </p>
 
-          <p className="font-mono text-xs tracking-wide text-[#9FB0CA] sm:text-sm">
-            {PROFILE.roleLine}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigateSection('universe')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#2563EB]"
-            >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              <span>Enter Exploration Universe</span>
-            </button>
-
+          <div className="flex flex-wrap items-center gap-6 pt-2">
             <a
               href="#projects"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateSection('projects');
               }}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-[#E8EEF7] underline decoration-slate-600 underline-offset-4 transition-colors duration-150 hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+              className="inline-flex min-h-11 items-center gap-2 rounded bg-[#D96B27] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#BF581A]"
             >
-              <span>Inspect Selected Projects</span>
+              <span>Explore Selected Work</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <button
-              type="button"
-              onClick={onOpenOs}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700/90 bg-[#0B1120] px-3.5 py-2 font-mono text-xs text-[#9FB0CA] transition-colors duration-150 hover:border-slate-500 hover:text-[#E8EEF7]"
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection('contact');
+              }}
+              className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-medium text-[#171815] underline decoration-[#171815]/45 underline-offset-4 transition-colors duration-150 hover:text-[#9E4712] hover:decoration-[#D96B27]"
             >
-              <Terminal className="h-3.5 w-3.5 text-[#8B7CF6]" aria-hidden="true" />
-              <span>Launch JM.OS</span>
-            </button>
+              <span>Get in touch</span>
+            </a>
           </div>
+
+          <dl className="grid grid-cols-2 gap-6 border-t border-[#D4CEC0] pt-6 sm:grid-cols-3">
+            <div>
+              <dt className="font-mono text-[11px] text-[#6B6A61]">IDENTITY</dt>
+              <dd className="mt-1 text-sm font-medium text-[#171815]">
+                {PROFILE.displayName} <span className="font-mono text-xs text-[#6B6A61]">({PROFILE.handle})</span>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[11px] text-[#6B6A61]">ACADEMICS</dt>
+              <dd className="mt-1 text-sm font-medium text-[#171815]">{PROFILE.university}</dd>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <dt className="font-mono text-[11px] text-[#6B6A61]">BASED IN</dt>
+              <dd className="mt-1 text-sm font-medium text-[#171815]">{PROFILE.location}</dd>
+            </div>
+          </dl>
         </div>
 
-        <NetworkUniverse motionReduced={motionReduced} onNavigateSection={onNavigateSection} />
+        <HeroWorkbenchPlate
+          motionReduced={motionReduced}
+          onNavigateSection={onNavigateSection}
+        />
       </div>
     </section>
   );

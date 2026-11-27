@@ -1,67 +1,66 @@
-export interface OsModule {
+export interface ArchiveSectionNav {
   id: string;
-  appCode: string;
   label: string;
   sectionId: string;
   summary: string;
   shortcut: string;
 }
 
-export const OS_MODULES: OsModule[] = [
+export const NAV_SECTIONS: ArchiveSectionNav[] = [
   {
     id: 'profile',
-    appCode: 'PROFILE',
-    label: 'About JM Aquino',
+    label: 'Story',
     sectionId: 'profile',
-    summary: 'Personal story, traits, photo frame, and interests outside IT',
+    summary: 'Personal background, curiosity roots, and life outside IT',
     shortcut: '1'
   },
   {
-    id: 'timeline',
-    appCode: 'TIMELINE',
-    label: 'My Journey',
+    id: 'journey',
+    label: 'Journey',
     sectionId: 'journey',
-    summary: 'Six chapters from MCPE APK errors to full systems',
+    summary: 'Six chapters from early APK parsing errors to full systems',
     shortcut: '2'
   },
   {
-    id: 'explorer',
-    appCode: 'EXPLORER',
-    label: 'Exploration Universe',
-    sectionId: 'universe',
-    summary: 'Eight technical zones split by used, explored, and learning',
+    id: 'exploration',
+    label: 'Exploration',
+    sectionId: 'exploration',
+    summary: 'Eight technical disciplines split by builds, hands-on study, and active learning',
     shortcut: '3'
   },
   {
     id: 'projects',
-    appCode: 'PROJECTS',
-    label: 'Selected Projects',
+    label: 'Projects',
     sectionId: 'projects',
     summary: 'Mababanaba Waters, SolarScope, and BaonPlan case studies',
     shortcut: '4'
   },
   {
     id: 'archive',
-    appCode: 'ARCHIVE',
-    label: 'Experiments & Archive',
+    label: 'Experiments',
     sectionId: 'archive',
-    summary: 'Offline Reviewer, msg4u, and Kagura Tracker from GitHub',
+    summary: 'Offline Reviewer, msg4u, and Kagura Ashen Remnant Tracker',
     shortcut: '5'
   },
   {
     id: 'credentials',
-    appCode: 'CREDENTIALS',
-    label: 'Education & Toolkit',
+    label: 'Credentials',
     sectionId: 'credentials',
-    summary: 'TSU BSIT, Cisco certifications, seminars, and skills index',
+    summary: 'TSU BSIT, TNHS honors, library experience, and Cisco Networking Academy training',
     shortcut: '6'
   },
   {
-    id: 'contact',
-    appCode: 'CONTACT',
-    label: 'Contact & Links',
-    sectionId: 'contact',
-    summary: 'Email, GitHub (SODAAAH), and Facebook',
+    id: 'skills',
+    label: 'Toolkit',
+    sectionId: 'skills',
+    summary: 'Languages, frameworks, databases, and tools worked with',
     shortcut: '7'
+  },
+  {
+    id: 'contact',
+    label: 'Contact',
+    sectionId: 'contact',
+    summary: 'Email, GitHub (SODAAAH), Facebook, and project links',
+    shortcut: '8'
   }
 ];
